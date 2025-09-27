@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Pay with Razorpay</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <h1>Redirecting to payment...</h1>
+    <button id="pay-btn" style="display: none;">Pay Now</button>
+
+    <script>
+        var csrf_token = "{{ csrf_token }}";
+        var options = {
+            "key": "{{ razorpay_key_id }}",
+            "amount": "{{ amount }}",
+            "currency": "INR",
+            "name": "Café Connect",
+            "description": "Cafe Order Payment",
+            "order_id": "{{ razorpay_order }}",
+            "handler": function (response) {
+                console.log("Razorpay response:", response);
+                
+                // Send complete payment response data
+                axios.post('/checkout/success-page/', {
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature
+                }, {
+                    headers: {
+                        "X-CSRFToken": csrf_token,
+                        "Content-Type": "application/json"
+                    }
+                }).then(function (axiosResponse) {
+                    console.log("Payment confirmation successful", axiosResponse.data);
+                    window.location.href = "/checkout/success-page/";
+                }).catch(function (error) {
+                    console.error("Payment confirmation failed", error);
+                    console.error("Error status:", error.response?.status);
+                    console.error("Error details:", error.response?.data);
+                    console.error("Full error:", error);
+                    alert("Payment was successful but could not update status. Please contact support.");
+                });
+            },
+            "prefill": {
+                "name": "{{ user.get_full_name|default:user.username }}",
+                "email": "{{ user.email }}"
+            },
+            "theme": {
+                "color": "#F37254"
+            }
+        };
+        var rzp = new Razorpay(options);
+        
+        rzp.on('payment.failed', function (response) {
+            console.error('Payment failed:', response.error);
+            alert('Payment failed: ' + response.error.description);
+        });
+        
+        window.onload = function () {
+            rzp.open();
+        };
+        
+        // Handle case where user closes the payment modal
+        rzp.on('payment.cancelled', function (response) {
+            console.log('Payment cancelled by user');
+            // Optionally redirect back to checkout page
+            // window.location.href = "/checkout/";
+        });
+    </script>
+</body>
+
+</html>

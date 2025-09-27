@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Café Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-dark: #1a0f0a;
+            --coffee-medium: #6f4e37;
+            --coffee-light: #b18962;
+            --coffee-accent: #d4a76a;
+            --cream: #faf8f3;
+            --cream-dark: #f5f1e6;
+            --white: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --emerald: #10b981;
+            --red: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --gradient-primary: linear-gradient(135deg, var(--coffee-medium) 0%, var(--coffee-dark) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            height: 80px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--coffee-dark);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--coffee-medium);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        /* Header */
+        .checkout-header {
+            text-align: center;
+            padding: 80px 0 40px;
+        }
+
+        .checkout-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gradient-glass);
+            backdrop-filter: blur(20px);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            border: 1px solid rgba(111, 78, 55, 0.2);
+            box-shadow: var(--shadow-md);
+            color: var(--coffee-medium);
+        }
+
+        .checkout-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--coffee-dark);
+            margin-bottom: 16px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .checkout-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Cards */
+        .checkout-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            box-shadow: var(--shadow-2xl);
+            margin-bottom: 32px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .card-header-accent {
+            height: 8px;
+            background: var(--gradient-gold);
+        }
+
+        .card-header {
+            padding: 32px 32px 16px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--coffee-dark);
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .card-content {
+            padding: 0 32px 32px;
+        }
+
+        /* Required Badge */
+        .required-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(34, 197, 94, 0.15));
+            color: var(--emerald);
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* Item Display */
+        .item-display {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 24px;
+            background: var(--gradient-glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .item-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--cream), var(--cream-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--coffee-medium);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--coffee-dark);
+            margin-bottom: 4px;
+        }
+
+        .item-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .item-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-badge {
+            background: rgba(111, 78, 55, 0.1);
+            color: var(--coffee-medium);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        /* Quantity Controls */
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--coffee-medium);
+            background: white;
+            color: var(--coffee-medium);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .qty-btn:hover:not(:disabled) {
+            background: var(--coffee-medium);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .qty-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .qty-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 2px solid var(--coffee-medium);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: white;
+        }
+
+        /* Additional Items */
+        .additional-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .additional-item.selected {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.1));
+        }
+
+        .additional-item:hover {
+            box-shadow: var(--shadow-xl);
+        }
+
+        .item-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--gold);
+        }
+
+        .additional-item .item-icon {
+            width: 64px;
+            height: 64px;
+            font-size: 2rem;
+        }
+
+        /* Order Summary */
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(251, 191, 36, 0.1));
+            border: 2px solid rgba(245, 158, 11, 0.3);
+            border-radius: 20px;
+            margin-top: 16px;
+        }
+
+        .total-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--coffee-dark);
+        }
+
+        .total-amount {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Payment Method */
+        .payment-select {
+            width: 100%;
+            height: 56px;
+            padding: 0 20px;
+            border: 2px solid var(--coffee-medium);
+            border-radius: 20px;
+            font-size: 1.1rem;
+            background: white;
+            color: var(--text-primary);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            height: 64px;
+            background: var(--gradient-gold);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 32px 0;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(245, 158, 11, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .checkout-title {
+                font-size: 2.5rem;
+            }
+            
+            .item-display {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .additional-item {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .main-content {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="logo">
+                <div class="logo-icon">☕</div>
+                Café Connect
+            </a>
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-link">Menu</a>
+                <a href="#" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Header -->
+        <div class="checkout-header">
+            <div class="checkout-badge">
+                🛒 Secure Checkout
+            </div>
+            <h1 class="checkout-title">Complete Your Order</h1>
+            <p class="checkout-subtitle">Review your delicious selections and complete your café experience</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Preselected Item -->
+            <div class="checkout-card">
+                <div class="card-header-accent"></div>
+                <div class="card-header">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h2 class="card-title">Selected Item</h2>
+                        <div class="required-badge">
+                            ✓ Required
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="item-display">
+                        <input type="hidden" name="preselected_id" value="{{ preselected_item.id }}">
+                        <div class="item-icon">
+                            {% if preselected_item.category == 'BEVERAGES' %}☕
+                            {% elif preselected_item.category == 'FRIES' %}🍟
+                            {% elif preselected_item.category == 'DESSERT' %}🧁
+                            {% elif preselected_item.category == 'SEAFOODS' %}🦐
+                            {% else %}🍽️
+                            {% endif %}
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-name">{{ preselected_item.name }}</h3>
+                            <p class="item-description">{{ preselected_item.description }}</p>
+                            <div class="item-meta">
+                                <span class="category-badge">
+                                    {% if preselected_item.category == 'BEVERAGES' %}☕
+                                    {% elif preselected_item.category == 'FRIES' %}🍟
+                                    {% elif preselected_item.category == 'DESSERT' %}🧁
+                                    {% elif preselected_item.category == 'SEAFOODS' %}🦐
+                                    {% else %}🍽️
+                                    {% endif %}
+                                    {{ preselected_item.category|title }}
+                                </span>
+                                <span class="item-price">₹{{ preselected_item.price }}</span>
+                            </div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button type="button" class="qty-btn" onclick="changeQuantity('quantity_{{ preselected_item.id }}', -1)">−</button>
+                            <input type="number" name="quantity_{{ preselected_item.id }}" value="1" min="1" class="qty-input quantity" data-id="{{ preselected_item.id }}" data-price="{{ preselected_item.price }}">
+                            <button type="button" class="qty-btn" onclick="changeQuantity('quantity_{{ preselected_item.id }}', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Items -->
+            <div class="checkout-card">
+                <div class="card-header-accent"></div>
+                <div class="card-header">
+                    <h2 class="card-title">Add More Delights</h2>
+                    <p class="card-description">Enhance your café experience with these handpicked selections</p>
+                </div>
+                <div class="card-content">
+                    {% for item in other_items %}
+                        {% if item.id != preselected_item.id %}
+                            <div class="additional-item" id="item-{{ item.id }}">
+                                <div class="item-checkbox">
+                                    <input type="checkbox" name="item_ids" value="{{ item.id }}" class="checkbox item-check" data-id="{{ item.id }}" data-price="{{ item.price }}" onchange="toggleItem({{ item.id }})">
+                                    <div class="item-icon">
+                                        {% if item.category == 'BEVERAGES' %}☕
+                                        {% elif item.category == 'FRIES' %}🍟
+                                        {% elif item.category == 'DESSERT' %}🧁
+                                        {% elif item.category == 'SEAFOODS' %}🦐
+                                        {% else %}🍽️
+                                        {% endif %}
+                                    </div>
+                                    <div class="item-details">
+                                        <h3 class="item-name">{{ item.name }}</h3>
+                                        <p class="item-description">{{ item.description }}</p>
+                                        <div class="item-meta">
+                                            <span class="category-badge">{{ item.category|title }}</span>
+                                            <span class="item-price">₹{{ item.price }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="quantity-controls" id="qty-controls-{{ item.id }}" style="display: none;">
+                                    <button type="button" class="qty-btn" onclick="changeQuantity('quantity_{{ item.id }}', -1)">−</button>
+                                    <input type="number" name="quantity_{{ item.id }}" value="1" min="1" class="qty-input quantity" data-id="{{ item.id }}" data-price="{{ item.price }}">
+                                    <button type="button" class="qty-btn" onclick="changeQuantity('quantity_{{ item.id }}', 1)">+</button>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="checkout-card">
+                <div class="card-header-accent"></div>
+                <div class="card-header">
+                    <h2 class="card-title">Order Summary</h2>
+                </div>
+                <div class="card-content">
+                    <div id="summary-items">
+                        <div class="summary-item">
+                            <span>{{ preselected_item.name }} × <span id="preselected-qty">1</span></span>
+                            <span id="preselected-total">₹{{ preselected_item.price }}</span>
+                        </div>
+                    </div>
+                    <div class="summary-total">
+                        <span class="total-label">Total</span>
+                        <span class="total-amount" id="total">₹{{ preselected_item.price }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="checkout-card">
+                <div class="card-header-accent"></div>
+                <div class="card-header">
+                    <h2 class="card-title">Payment Method</h2>
+                </div>
+                <div class="card-content">
+                    <select name="payment_method" class="payment-select">
+                        <option value="razorpay">💳 Razorpay - Cards, UPI, Wallets</option>
+                        <option value="wallet">👛 Café Wallet</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">
+                ☕ Place Order - <span id="btn-total">₹{{ preselected_item.price }}</span>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        function changeQuantity(inputName, change) {
+            const input = document.querySelector(`input[name="${inputName}"]`);
+            const currentValue = parseInt(input.value) || 1;
+            const newValue = Math.max(1, currentValue + change);
+            input.value = newValue;
+            calculateTotal();
+        }
+
+        function toggleItem(itemId) {
+            const checkbox = document.querySelector(`input[value="${itemId}"]`);
+            const itemDiv = document.getElementById(`item-${itemId}`);
+            const qtyControls = document.getElementById(`qty-controls-${itemId}`);
+            
+            if (checkbox.checked) {
+                itemDiv.classList.add('selected');
+                qtyControls.style.display = 'flex';
+            } else {
+                itemDiv.classList.remove('selected');
+                qtyControls.style.display = 'none';
+            }
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            const summaryItems = document.getElementById('summary-items');
+            
+            // Clear existing summary items except preselected
+            const existingItems = summaryItems.querySelectorAll('.summary-item:not(:first-child)');
+            existingItems.forEach(item => item.remove());
+
+            // Preselected item
+            const preQty = document.querySelector(`input[name="quantity_{{ preselected_item.id }}"]`);
+            const preselectedQty = parseInt(preQty.value) || 1;
+            const preselectedPrice = parseFloat(preQty.dataset.price);
+            const preselectedTotal = preselectedPrice * preselectedQty;
+            total += preselectedTotal;
+            
+            document.getElementById('preselected-qty').textContent = preselectedQty;
+            document.getElementById('preselected-total').textContent = `₹${preselectedTotal.toFixed(2)}`;
+
+            // Selected checkboxes
+            document.querySelectorAll('.item-check').forEach(check => {
+                if (check.checked) {
+                    const itemId = check.dataset.id;
+                    const qtyInput = document.querySelector(`input[name="quantity_${itemId}"]`);
+                    const quantity = parseInt(qtyInput.value) || 1;
+                    const price = parseFloat(qtyInput.dataset.price);
+                    const itemTotal = price * quantity;
+                    total += itemTotal;
+                    
+                    // Add to summary
+                    const itemName = check.closest('.additional-item').querySelector('.item-name').textContent;
+                    const summaryItem = document.createElement('div');
+                    summaryItem.className = 'summary-item';
+                    summaryItem.innerHTML = `
+                        <span>${itemName} × ${quantity}</span>
+                        <span>₹${itemTotal.toFixed(2)}</span>
+                    `;
+                    summaryItems.appendChild(summaryItem);
+                }
+            });
+
+            document.getElementById('total').textContent = `₹${total.toFixed(2)}`;
+            document.getElementById('btn-total').textContent = `₹${total.toFixed(2)}`;
+        }
+
+        // Listen for changes
+        document.querySelectorAll('.item-check, .quantity').forEach(el => {
+            el.addEventListener('change', calculateTotal);
+        });
+
+        // Initial calculation
+        calculateTotal();
+    </script>
+</body>
+</html>

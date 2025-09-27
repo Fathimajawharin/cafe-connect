@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile - Café Connect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coffee-dark: #1a0f0a;
+            --coffee-medium: #6f4e37;
+            --coffee-light: #b18962;
+            --coffee-accent: #d4a76a;
+            --cream: #faf8f3;
+            --cream-dark: #f5f1e6;
+            --white: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --emerald: #10b981;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --gradient-primary: linear-gradient(135deg, var(--coffee-medium) 0%, var(--coffee-dark) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Header with Back Button */
+        .header {
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .back-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-2xl);
+            border-color: var(--gold);
+        }
+
+        .back-btn:hover::before {
+            left: 100%;
+        }
+
+        .back-icon {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-btn:hover .back-icon {
+            transform: translateX(-3px);
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--coffee-dark);
+            background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-gold);
+            border-radius: 24px 24px 0 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--coffee-dark);
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-gold);
+            border-radius: 2px;
+        }
+
+        .info {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--cream) 0%, rgba(250, 248, 243, 0.5) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(111, 78, 55, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .info label {
+            font-weight: 700;
+            color: var(--coffee-medium);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--coffee-accent);
+            display: block;
+            margin: 0 auto 30px auto;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            margin: 10px 8px 0 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--text-secondary) 0%, #4b5563 100%);
+        }
+
+        .btn-save {
+            background: var(--gradient-gold);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--coffee-medium);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], select, input[type="file"] {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(111, 78, 55, 0.2);
+            background: var(--white);
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+            transform: translateY(-2px);
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+            padding-right: 48px;
+        }
+
+        input[type="file"] {
+            padding: 12px 16px;
+            background: linear-gradient(135deg, var(--cream) 0%, rgba(250, 248, 243, 0.5) 100%);
+            border: 2px dashed rgba(111, 78, 55, 0.3);
+            cursor: pointer;
+        }
+
+        input[type="file"]:hover {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%);
+        }
+
+        .success {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(34, 197, 94, 0.15));
+            color: var(--emerald);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            text-align: center;
+            font-weight: 600;
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 24px;
+                margin: 0 auto;
+            }
+
+            .header {
+                margin-bottom: 15px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .profile-photo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Custom Focus States */
+        *:focus {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: var(--gold);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Back Button -->
+    <div class="header">
+        <a href="{% url 'home' %}" class="back-btn">
+            <span class="back-icon">←</span>
+            Back to Home
+        </a>
+        <h2 class="page-title">My Profile</h2>
+    </div>
+
+    <div class="container">
+        <h1>Profile Settings</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% if user.profile_photo %}
+            <img src="{{ user.profile_photo.url }}" class="profile-photo" alt="Profile Photo">
+        {% else %}
+            <div class="profile-photo" style="background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">
+                👤
+            </div>
+        {% endif %}
+
+        <!-- Profile Info Display -->
+        <div id="profileView">
+            <div class="info">
+                <label>Username:</label>
+                <div class="info-value">{{ user.username }}</div>
+            </div>
+            <div class="info">
+                <label>Email:</label>
+                <div class="info-value">{{ user.email }}</div>
+            </div>
+            <div class="info">
+                <label>Gender:</label>
+                <div class="info-value">
+                    {% if user.gender == "M" %}Male
+                    {% elif user.gender == "F" %}Female
+                    {% else %}Other
+                    {% endif %}
+                </div>
+            </div>
+            <div class="info">
+                <label>Phone:</label>
+                <div class="info-value">{{ user.phone|default:"Not provided" }}</div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn" onclick="toggleEdit(true)">✏️ Edit Profile</button>
+            </div>
+        </div>
+
+        <!-- Profile Edit Form -->
+        <form id="editForm" method="POST" enctype="multipart/form-data" class="hidden">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" value="{{ user.username }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="M" {% if user.gender == "M" %}selected{% endif %}>Male</option>
+                    <option value="F" {% if user.gender == "F" %}selected{% endif %}>Female</option>
+                    <option value="O" {% if user.gender == "O" %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ user.phone }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Profile Photo</label>
+                <input type="file" name="profile_photo" accept="image/*">
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-save">💾 Save Changes</button>
+                <button type="button" class="btn btn-secondary" onclick="toggleEdit(false)">❌ Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function toggleEdit(showForm) {
+            const profileView = document.getElementById("profileView");
+            const editForm = document.getElementById("editForm");
+            
+            if (showForm) {
+                profileView.style.display = 'none';
+                editForm.style.display = 'block';
+                editForm.style.animation = 'fadeInUp 0.4s ease-out';
+            } else {
+                editForm.style.display = 'none';
+                profileView.style.display = 'block';
+                profileView.style.animation = 'fadeInUp 0.4s ease-out';
+            }
+        }
+
+        // Add smooth transitions when page loads
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '1';
+        });
+
+        // Form validation
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            const phone = document.querySelector('input[name="phone"]').value;
+            const phoneRegex = /^[0-9]{10}$/;
+            
+            if (phone && !phoneRegex.test(phone.replace(/\D/g, ''))) {
+                e.preventDefault();
+                alert('Please enter a valid 10-digit phone number.');
+                return false;
+            }
+        });
+
+        // File input enhancement
+        document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const fileSize = file.size / 1024 / 1024; // Convert to MB
+                if (fileSize > 5) {
+                    alert('File size should be less than 5MB');
+                    e.target.value = '';
+                    return;
+                }
+                
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Please select a valid image file (JPEG, PNG, or GIF)');
+                    e.target.value = '';
+                    return;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

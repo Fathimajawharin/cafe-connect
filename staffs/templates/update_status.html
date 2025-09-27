@@ -1,0 +1,10 @@
+<h2>Update Status for {{ order.item_name }}</h2>
+<form method="post">
+    {% csrf_token %}
+    <select name="status">
+        <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="preparing" {% if order.status == 'preparing' %}selected{% endif %}>Preparing</option>
+        <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>Delivered</option>
+    </select>
+    <button type="submit">Update</button>
+</form>

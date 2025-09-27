@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Reservations - Café Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --coffee-dark: #1a0f0a;
+        --coffee-medium: #6f4e37;
+        --coffee-light: #b18962;
+        --coffee-accent: #d4a76a;
+        --cream: #faf8f3;
+        --cream-dark: #f5f1e6;
+        --white: #ffffff;
+        --text-primary: #1f2937;
+        --text-secondary: #6b7280;
+        --gold: #f59e0b;
+        --gold-light: #fbbf24;
+        --emerald: #10b981;
+        --red: #ef4444;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        --gradient-primary: linear-gradient(135deg, var(--coffee-medium) 0%, var(--coffee-dark) 100%);
+        --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+        --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+        color: var(--text-primary);
+        line-height: 1.6;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Header with Back Button */
+    .header {
+        max-width: 800px;
+        margin: 0 auto 20px auto;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--gradient-primary);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+    }
+
+    .back-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.6s;
+    }
+
+    .back-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: var(--shadow-2xl);
+        border-color: var(--gold);
+    }
+
+    .back-btn:hover::before {
+        left: 100%;
+    }
+
+    .back-icon {
+        font-size: 16px;
+        transition: transform 0.3s ease;
+    }
+
+    .back-btn:hover .back-icon {
+        transform: translateX(-3px);
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: var(--white);
+        padding: 48px;
+        border-radius: 32px;
+        box-shadow: var(--shadow-xl);
+        position: relative;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 8px;
+        background: var(--gradient-gold);
+        border-radius: 32px 32px 0 0;
+    }
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--coffee-dark);
+        text-align: center;
+        margin-bottom: 40px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+    }
+
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: var(--gradient-gold);
+        border-radius: 2px;
+    }
+
+    .reservation-card {
+        background: linear-gradient(135deg, var(--cream) 0%, rgba(250, 248, 243, 0.5) 100%);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(111, 78, 55, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .reservation-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient-gold);
+        border-radius: 16px 16px 0 0;
+    }
+
+    .reservation-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .reservation-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .reservation-details {
+        flex: 1;
+        min-width: 250px;
+    }
+
+    .reservation-date {
+        font-weight: 700;
+        color: var(--coffee-dark);
+        font-size: 18px;
+        margin-bottom: 4px;
+    }
+
+    .reservation-meta {
+        color: var(--text-secondary);
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .status-badge {
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(251, 191, 36, 0.2));
+        color: var(--gold);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-confirmed {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 197, 94, 0.2));
+        color: var(--emerald);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-cancelled {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(248, 113, 113, 0.2));
+        color: var(--red);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .cancel-btn {
+        background: linear-gradient(135deg, var(--red) 0%, #dc2626 100%);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-sm);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .cancel-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 32px;
+        background: var(--gradient-glass);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .empty-state-icon {
+        font-size: 80px;
+        opacity: 0.3;
+        margin-bottom: 24px;
+    }
+
+    .empty-state h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        color: var(--coffee-dark);
+        margin-bottom: 12px;
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        body {
+            padding: 20px 10px;
+        }
+
+        .header {
+            margin-bottom: 15px;
+        }
+
+        .container {
+            padding: 32px 24px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+        }
+
+        .reservation-info {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .reservation-details {
+            min-width: 100%;
+        }
+
+        .reservation-meta {
+            justify-content: space-between;
+            width: 100%;
+        }
+    }
+
+    /* Custom Focus States */
+    *:focus {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+    }
+
+    /* Selection Color */
+    ::selection {
+        background: var(--gold);
+        color: white;
+    }
+</style>
+</head>
+<body>
+<!-- Header with Back Button -->
+<div class="header">
+    <a href="{% url 'home' %}" class="back-btn">
+        <span class="back-icon">←</span>
+        Back to Home
+    </a>
+</div>
+
+<div class="container">
+    <h2>My Reservations</h2>
+    
+    {% for res in reservations %}
+    <div class="reservation-card">
+        <div class="reservation-info">
+            <div class="reservation-details">
+                <div class="reservation-date">{{ res.date }} at {{ res.time }}</div>
+                <div class="reservation-meta">
+                    <span>👥 {{ res.number_of_people }} people</span>
+                    <span class="status-badge status-{{ res.status }}">{{ res.status }}</span>
+                </div>
+            </div>
+            {% if res.status == 'pending' %}
+            <a href="{% url 'cancel_reservation' res.id %}" class="cancel-btn">Cancel</a>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <div class="empty-state-icon">📅</div>
+        <h3>No Reservations Yet</h3>
+        <p>You haven't made any table reservations. Book your first table to enjoy our café experience!</p>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>
