@@ -26,7 +26,7 @@ SECRET_KEY =config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["fathimajawharin.cafe-connect.com", "127.0.0.1", "localhost"]
+ALLOWED_HOSTS = ["fathimajawharin.cafe-connect.com", "127.0.0.1", "localhost",'13.60.173.89']
 
 
 # Application definition
@@ -142,6 +142,7 @@ MEDIA_URL = '/'
 MEDIA_ROOT = BASE_DIR / ''
 
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 RAZORPAY_KEY_ID =config('RAZORPAY_KEY_ID')
 RAZORPAY_KEY_SECRET = config('RAZORPAY_KEY_SECRET')
