@@ -9,6 +9,7 @@ from . import views
 
 
 urlpatterns = [
+    path('',views.landingpage,name='landing_page'),
     path('signup/', signup_view, name='signup'),
     path('login/',login_page , name='login'),
     path('home/',home,name='home'),

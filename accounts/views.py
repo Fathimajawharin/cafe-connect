@@ -305,3 +305,7 @@ def all_reservations(request):
     return render(request, 'all_reservations.html', {'reservations': reservations})
 
 
+
+def landingpage(request):
+    return render(request,'landing_page.html')
+
