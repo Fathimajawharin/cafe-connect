@@ -24,9 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY =config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["fathimajawharin.cafe-connect.com", "127.0.0.1", "localhost",'13.60.173.89']
+ALLOWED_HOSTS = ["fathimajawharin.cafe-connect.com", "127.0.0.1", "localhost",'16.171.151.79']
 
 
 # Application definition
@@ -138,8 +138,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'accounts.CustomUser'
 
 
-MEDIA_URL = '/'
-MEDIA_ROOT = BASE_DIR / ''
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
